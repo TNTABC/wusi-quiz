@@ -499,6 +499,7 @@ html.desktop-start body {
   margin: 0 auto;
   padding: 34px 40px 72px;
   outline: none;
+  overflow-anchor: none;
 }
 
 .view-enter {
@@ -6205,7 +6206,7 @@ window.PUCE_BANKS=[{"id":"chinese","name":"语文","q":[{"n":1,"t":"单选题","
   }
 
   function refresh() {
-    if (window.PuceHost) window.PuceHost.show("puce");
+    if (window.PuceHost) window.PuceHost.show("puce", true);
   }
 
   function open() {
@@ -6213,7 +6214,7 @@ window.PUCE_BANKS=[{"id":"chinese","name":"语文","q":[{"n":1,"t":"单选题","
     state.view = "home";
     state.paper = [];
     state.index = 0;
-    refresh();
+    if (window.PuceHost) window.PuceHost.show("puce");
   }
 
   function close() {
@@ -6237,7 +6238,7 @@ window.PUCE_BANKS=[{"id":"chinese","name":"语文","q":[{"n":1,"t":"单选题","
       }));
     state.index = 0;
     state.view = "quiz";
-    refresh();
+    if (window.PuceHost) window.PuceHost.show("puce");
   }
 
   function current() {
@@ -6505,7 +6506,7 @@ window.PUCE_BANKS=[{"id":"chinese","name":"语文","q":[{"n":1,"t":"单选题","
     } else if (action === "back" || action === "home") {
       state.view = "home";
       state.paper = [];
-      refresh();
+      if (window.PuceHost) window.PuceHost.show("puce");
     } else if (action === "retry") start(state.subject);
     else if (action === "close") close();
   }
@@ -7239,17 +7240,14 @@ window.PUCE_BANKS=[{"id":"chinese","name":"语文","q":[{"n":1,"t":"单选题","
     else if (app.view === "puce" && window.PuceApp) html = window.PuceApp.render();
     else html = renderHome();
     view.innerHTML = html;
-    view.classList.remove("view-enter");
-    void view.offsetWidth;
-    view.classList.add("view-enter");
     if (app.view === "quiz") updateQuizProgressUI();
   }
 
   window.PuceHost = {
-    show(view) {
+    show(view, keepScroll) {
       app.view = view;
       render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (!keepScroll) window.scrollTo({ top: 0, behavior: "smooth" });
     },
     goHome() {
       app.view = "home";

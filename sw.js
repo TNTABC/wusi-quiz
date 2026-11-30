@@ -1,5 +1,5 @@
 /* 五四共青团刷题 PWA — offline cache */
-const CACHE_VERSION = "d179d2657d27";
+const CACHE_VERSION = "f7e1aaa70e18";
 const CACHE_NAME = `wusi-quiz-${CACHE_VERSION}`;
 const APP_SHELL = [
   "./index.html",
